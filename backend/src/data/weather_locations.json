@@ -1,0 +1,746 @@
+{
+  "source": "Bangladesh National Portal district list; Open-Meteo / GeoNames coordinates",
+  "checked": "2026-10-08",
+  "locations": [
+    {
+      "name": "Dhaka",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.7104,
+      "longitude": 90.40744,
+      "geonamesId": 1185241,
+      "sourceName": "Dhaka",
+      "sourceDistrict": "Dhaka District"
+    },
+    {
+      "name": "Faridpur",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.60612,
+      "longitude": 89.84064,
+      "geonamesId": 1203344,
+      "sourceName": "Farīdpur",
+      "sourceDistrict": "Faridpur District"
+    },
+    {
+      "name": "Gazipur",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.99844,
+      "longitude": 90.42234,
+      "geonamesId": 1200109,
+      "sourceName": "Gazipur",
+      "sourceDistrict": "Gazipur District"
+    },
+    {
+      "name": "Gopalganj",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.01018,
+      "longitude": 89.83278,
+      "geonamesId": 7480616,
+      "sourceName": "Gopālganj",
+      "sourceDistrict": "Gopalganj District"
+    },
+    {
+      "name": "Kishoreganj",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 24.43944,
+      "longitude": 90.78291,
+      "geonamesId": 1337249,
+      "sourceName": "Kishorganj",
+      "sourceDistrict": "Kishoregonj District"
+    },
+    {
+      "name": "Madaripur",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.17097,
+      "longitude": 90.20935,
+      "geonamesId": 1337245,
+      "sourceName": "Madaripur",
+      "sourceDistrict": "Madaripur District"
+    },
+    {
+      "name": "Manikganj",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.85768,
+      "longitude": 90.00957,
+      "geonamesId": 1348441,
+      "sourceName": "Mānikganj",
+      "sourceDistrict": "Manikganj"
+    },
+    {
+      "name": "Munshiganj",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.5517,
+      "longitude": 90.53459,
+      "geonamesId": 1336141,
+      "sourceName": "Munshiganj",
+      "sourceDistrict": "Munshiganj District"
+    },
+    {
+      "name": "Narayanganj",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.61352,
+      "longitude": 90.50298,
+      "geonamesId": 1185155,
+      "sourceName": "Narayanganj",
+      "sourceDistrict": "Narayanganj District"
+    },
+    {
+      "name": "Narsingdi",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.92298,
+      "longitude": 90.71768,
+      "geonamesId": 1185117,
+      "sourceName": "Narsingdi",
+      "sourceDistrict": "Narsingdi District"
+    },
+    {
+      "name": "Rajbari",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.75726,
+      "longitude": 89.64632,
+      "geonamesId": 7479432,
+      "sourceName": "Rajbāri",
+      "sourceDistrict": "Rajbari District"
+    },
+    {
+      "name": "Shariatpur",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 23.21,
+      "longitude": 90.35,
+      "geonamesId": 7701323,
+      "sourceName": "Shariatpur",
+      "sourceDistrict": "Shariatpur District"
+    },
+    {
+      "name": "Tangail",
+      "division": "Dhaka",
+      "kind": "district",
+      "latitude": 24.24984,
+      "longitude": 89.91655,
+      "geonamesId": 1336144,
+      "sourceName": "Tangail",
+      "sourceDistrict": "Tangail District"
+    },
+    {
+      "name": "Savar",
+      "division": "Dhaka",
+      "kind": "town",
+      "latitude": 23.84858,
+      "longitude": 90.25002,
+      "geonamesId": 1349452,
+      "sourceName": "Savar Upazila",
+      "sourceDistrict": "Dhaka District"
+    },
+    {
+      "name": "Tongi",
+      "division": "Dhaka",
+      "kind": "town",
+      "latitude": 23.89154,
+      "longitude": 90.40232,
+      "geonamesId": 1185098,
+      "sourceName": "Tongi",
+      "sourceDistrict": "Gazipur District"
+    },
+    {
+      "name": "Bhairab",
+      "division": "Dhaka",
+      "kind": "town",
+      "latitude": 24.0524,
+      "longitude": 90.9764,
+      "geonamesId": 1185263,
+      "sourceName": "Bhairab Bāzār",
+      "sourceDistrict": "Kishoregonj District"
+    },
+    {
+      "name": "Chattogram",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 22.3384,
+      "longitude": 91.83168,
+      "geonamesId": 1205733,
+      "sourceName": "Chittagong",
+      "sourceDistrict": "Chittagong District"
+    },
+    {
+      "name": "Bandarban",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 22.19534,
+      "longitude": 92.21946,
+      "geonamesId": 1185270,
+      "sourceName": "Bāndarban",
+      "sourceDistrict": "Bandarban District"
+    },
+    {
+      "name": "Brahmanbaria",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 23.97464,
+      "longitude": 91.11228,
+      "geonamesId": 1336142,
+      "sourceName": "Brāhmanbāria",
+      "sourceDistrict": "Brahmanbaria District"
+    },
+    {
+      "name": "Chandpur",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 23.22714,
+      "longitude": 90.65433,
+      "geonamesId": 1207337,
+      "sourceName": "Chāndpur",
+      "sourceDistrict": "Chandpur District"
+    },
+    {
+      "name": "Cumilla",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 23.46186,
+      "longitude": 91.18503,
+      "geonamesId": 1185186,
+      "sourceName": "Comilla",
+      "sourceDistrict": "Comilla District"
+    },
+    {
+      "name": "Cox's Bazar",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 21.43973,
+      "longitude": 92.00955,
+      "geonamesId": 1336134,
+      "sourceName": "Cox’s Bāzār",
+      "sourceDistrict": "Cox's Bazar District"
+    },
+    {
+      "name": "Feni",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 23.0144,
+      "longitude": 91.3966,
+      "geonamesId": 1185224,
+      "sourceName": "Feni",
+      "sourceDistrict": "Feni District"
+    },
+    {
+      "name": "Khagrachhari",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 23.10787,
+      "longitude": 91.97007,
+      "geonamesId": 1185252,
+      "sourceName": "Khagrachhari",
+      "sourceDistrict": "Khagrachhari District"
+    },
+    {
+      "name": "Lakshmipur",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 22.9443,
+      "longitude": 90.83005,
+      "geonamesId": 1196292,
+      "sourceName": "Lakshmīpur",
+      "sourceDistrict": "Lakshmipur District"
+    },
+    {
+      "name": "Noakhali",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 22.86667,
+      "longitude": 91.1,
+      "geonamesId": 1195434,
+      "sourceName": "Maijdi",
+      "sourceDistrict": "Noakhali District"
+    },
+    {
+      "name": "Rangamati",
+      "division": "Chattogram",
+      "kind": "district",
+      "latitude": 22.64317,
+      "longitude": 92.19186,
+      "geonamesId": 1336139,
+      "sourceName": "Rangamati",
+      "sourceDistrict": "Rangamati District"
+    },
+    {
+      "name": "Akhaura",
+      "division": "Chattogram",
+      "kind": "town",
+      "latitude": 23.87243,
+      "longitude": 91.20768,
+      "geonamesId": 1462814,
+      "sourceName": "Akhaura",
+      "sourceDistrict": "Brahmanbaria District"
+    },
+    {
+      "name": "Rajshahi",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.374,
+      "longitude": 88.60114,
+      "geonamesId": 1185128,
+      "sourceName": "Rajshahi",
+      "sourceDistrict": "Rajshahi District"
+    },
+    {
+      "name": "Bogura",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.85098,
+      "longitude": 89.37108,
+      "geonamesId": 1337233,
+      "sourceName": "Bogra",
+      "sourceDistrict": "Bogra District"
+    },
+    {
+      "name": "Chapainawabganj",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.59025,
+      "longitude": 88.27444,
+      "geonamesId": 1337240,
+      "sourceName": "Nawābganj",
+      "sourceDistrict": "Chapai Nababganj District"
+    },
+    {
+      "name": "Joypurhat",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 25.09446,
+      "longitude": 89.02286,
+      "geonamesId": 7887985,
+      "sourceName": "Joypurhat",
+      "sourceDistrict": "Joypurhat District"
+    },
+    {
+      "name": "Naogaon",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.80418,
+      "longitude": 88.94875,
+      "geonamesId": 1192366,
+      "sourceName": "Naogaon",
+      "sourceDistrict": "Naogaon District"
+    },
+    {
+      "name": "Natore",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.41112,
+      "longitude": 88.98673,
+      "geonamesId": 7483813,
+      "sourceName": "Natore",
+      "sourceDistrict": "Natore District"
+    },
+    {
+      "name": "Pabna",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.00644,
+      "longitude": 89.2372,
+      "geonamesId": 1336143,
+      "sourceName": "Pābna",
+      "sourceDistrict": "Pabna District"
+    },
+    {
+      "name": "Sirajganj",
+      "division": "Rajshahi",
+      "kind": "district",
+      "latitude": 24.45771,
+      "longitude": 89.70802,
+      "geonamesId": 1185115,
+      "sourceName": "Sirajganj",
+      "sourceDistrict": "Sirajganj District"
+    },
+    {
+      "name": "Ishwardi",
+      "division": "Rajshahi",
+      "kind": "town",
+      "latitude": 24.12858,
+      "longitude": 89.06573,
+      "geonamesId": 1185207,
+      "sourceName": "Ishwardi",
+      "sourceDistrict": "Pabna District"
+    },
+    {
+      "name": "Khulna",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 22.80979,
+      "longitude": 89.56439,
+      "geonamesId": 1336135,
+      "sourceName": "Khulna",
+      "sourceDistrict": "Khulna District"
+    },
+    {
+      "name": "Bagerhat",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 22.65657,
+      "longitude": 89.79123,
+      "geonamesId": 1185281,
+      "sourceName": "Bagerhat",
+      "sourceDistrict": "Bagerhat District"
+    },
+    {
+      "name": "Chuadanga",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.64299,
+      "longitude": 88.85291,
+      "geonamesId": 7646420,
+      "sourceName": "Chuadanga",
+      "sourceDistrict": "Chuadanga District"
+    },
+    {
+      "name": "Jashore",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.16971,
+      "longitude": 89.21371,
+      "geonamesId": 1336140,
+      "sourceName": "Jessore",
+      "sourceDistrict": "Jessore District"
+    },
+    {
+      "name": "Jhenaidah",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.542,
+      "longitude": 89.183,
+      "geonamesId": 7701326,
+      "sourceName": "Jhenaidah Sardar UZ",
+      "sourceDistrict": "Jhenaidah District"
+    },
+    {
+      "name": "Kushtia",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.9028,
+      "longitude": 89.11943,
+      "geonamesId": 1185191,
+      "sourceName": "Kushtia",
+      "sourceDistrict": "Kushtia District"
+    },
+    {
+      "name": "Magura",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.48702,
+      "longitude": 89.41592,
+      "geonamesId": 7649230,
+      "sourceName": "Magura District",
+      "sourceDistrict": "Magura District"
+    },
+    {
+      "name": "Meherpur",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.77687,
+      "longitude": 88.63033,
+      "geonamesId": 8304418,
+      "sourceName": "Meherpur",
+      "sourceDistrict": "Meherpur District"
+    },
+    {
+      "name": "Narail",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 23.15509,
+      "longitude": 89.49515,
+      "geonamesId": 1185293,
+      "sourceName": "Narail",
+      "sourceDistrict": "Narail District"
+    },
+    {
+      "name": "Satkhira",
+      "division": "Khulna",
+      "kind": "district",
+      "latitude": 22.70817,
+      "longitude": 89.07185,
+      "geonamesId": 1185111,
+      "sourceName": "Sātkhira",
+      "sourceDistrict": "Satkhira District"
+    },
+    {
+      "name": "Mongla",
+      "division": "Khulna",
+      "kind": "town",
+      "latitude": 22.47223,
+      "longitude": 89.61095,
+      "geonamesId": 1341778,
+      "sourceName": "Mongla",
+      "sourceDistrict": "Bagerhat District"
+    },
+    {
+      "name": "Benapole",
+      "division": "Khulna",
+      "kind": "town",
+      "latitude": 23.04697,
+      "longitude": 88.9059,
+      "geonamesId": 1209582,
+      "sourceName": "Benāpol",
+      "sourceDistrict": "Jessore District"
+    },
+    {
+      "name": "Barishal",
+      "division": "Barishal",
+      "kind": "district",
+      "latitude": 22.70497,
+      "longitude": 90.37013,
+      "geonamesId": 1336137,
+      "sourceName": "Barishal",
+      "sourceDistrict": "Barisal District"
+    },
+    {
+      "name": "Barguna",
+      "division": "Barishal",
+      "kind": "district",
+      "latitude": 22.15672,
+      "longitude": 90.11758,
+      "geonamesId": 8304391,
+      "sourceName": "Barguna",
+      "sourceDistrict": "Barguna District"
+    },
+    {
+      "name": "Bhola",
+      "division": "Barishal",
+      "kind": "district",
+      "latitude": 22.68759,
+      "longitude": 90.64403,
+      "geonamesId": 1336136,
+      "sourceName": "Bhola District",
+      "sourceDistrict": "Bhola District"
+    },
+    {
+      "name": "Jhalokati",
+      "division": "Barishal",
+      "kind": "district",
+      "latitude": 22.64265,
+      "longitude": 90.20109,
+      "geonamesId": 8432944,
+      "sourceName": "Jhālakāti",
+      "sourceDistrict": "Jhalokati"
+    },
+    {
+      "name": "Patuakhali",
+      "division": "Barishal",
+      "kind": "district",
+      "latitude": 22.36833,
+      "longitude": 90.3458,
+      "geonamesId": 7646711,
+      "sourceName": "Patuakhali",
+      "sourceDistrict": "Patuakhali District"
+    },
+    {
+      "name": "Pirojpur",
+      "division": "Barishal",
+      "kind": "district",
+      "latitude": 22.57965,
+      "longitude": 89.97521,
+      "geonamesId": 1185138,
+      "sourceName": "Pirojpur",
+      "sourceDistrict": "Pirojpur District"
+    },
+    {
+      "name": "Kuakata",
+      "division": "Barishal",
+      "kind": "town",
+      "latitude": 21.82124,
+      "longitude": 90.11975,
+      "geonamesId": 1196822,
+      "sourceName": "Kuakāta",
+      "sourceDistrict": "Patuakhali District"
+    },
+    {
+      "name": "Sylhet",
+      "division": "Sylhet",
+      "kind": "district",
+      "latitude": 24.89904,
+      "longitude": 91.87198,
+      "geonamesId": 1185099,
+      "sourceName": "Sylhet",
+      "sourceDistrict": "Sylhet District"
+    },
+    {
+      "name": "Habiganj",
+      "division": "Sylhet",
+      "kind": "district",
+      "latitude": 24.38044,
+      "longitude": 91.41299,
+      "geonamesId": 1185209,
+      "sourceName": "Habiganj",
+      "sourceDistrict": "Habiganj District"
+    },
+    {
+      "name": "Moulvibazar",
+      "division": "Sylhet",
+      "kind": "district",
+      "latitude": 24.48888,
+      "longitude": 91.77075,
+      "geonamesId": 1185166,
+      "sourceName": "Maulavi Bāzār",
+      "sourceDistrict": "Maulvibazar District"
+    },
+    {
+      "name": "Sunamganj",
+      "division": "Sylhet",
+      "kind": "district",
+      "latitude": 25.06889,
+      "longitude": 91.40243,
+      "geonamesId": 1185105,
+      "sourceName": "Sunāmganj",
+      "sourceDistrict": "Sunamganj District"
+    },
+    {
+      "name": "Sreemangal",
+      "division": "Sylhet",
+      "kind": "town",
+      "latitude": 24.30652,
+      "longitude": 91.72955,
+      "geonamesId": 7646709,
+      "sourceName": "Srimangal",
+      "sourceDistrict": "Maulvibazar District"
+    },
+    {
+      "name": "Rangpur",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 25.74664,
+      "longitude": 89.25166,
+      "geonamesId": 1185188,
+      "sourceName": "Rangpur City",
+      "sourceDistrict": "Rangpur District"
+    },
+    {
+      "name": "Dinajpur",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 25.62745,
+      "longitude": 88.63779,
+      "geonamesId": 1203891,
+      "sourceName": "Dinajpur",
+      "sourceDistrict": "Dinajpur District"
+    },
+    {
+      "name": "Gaibandha",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 25.3297,
+      "longitude": 89.5435,
+      "geonamesId": 7921384,
+      "sourceName": "Gaibandha",
+      "sourceDistrict": "Gaibandha District"
+    },
+    {
+      "name": "Kurigram",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 25.81158,
+      "longitude": 89.64284,
+      "geonamesId": 7646708,
+      "sourceName": "Kurigram",
+      "sourceDistrict": "Kurigram District"
+    },
+    {
+      "name": "Lalmonirhat",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 25.91719,
+      "longitude": 89.44595,
+      "geonamesId": 1185181,
+      "sourceName": "Lalmonirhat",
+      "sourceDistrict": "Lalmonirhat District"
+    },
+    {
+      "name": "Nilphamari",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 25.94167,
+      "longitude": 88.84667,
+      "geonamesId": 7646714,
+      "sourceName": "Nilphamari",
+      "sourceDistrict": "Nilphamari Zila District"
+    },
+    {
+      "name": "Panchagarh",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 26.33338,
+      "longitude": 88.55777,
+      "geonamesId": 1185141,
+      "sourceName": "Panchagarh",
+      "sourceDistrict": "Panchagarh District"
+    },
+    {
+      "name": "Thakurgaon",
+      "division": "Rangpur",
+      "kind": "district",
+      "latitude": 26.03097,
+      "longitude": 88.46989,
+      "geonamesId": 1185092,
+      "sourceName": "Thakurgaon",
+      "sourceDistrict": "Thakurgaon District"
+    },
+    {
+      "name": "Saidpur",
+      "division": "Rangpur",
+      "kind": "town",
+      "latitude": 25.77769,
+      "longitude": 88.89169,
+      "geonamesId": 6545349,
+      "sourceName": "Saidpur",
+      "sourceDistrict": "Nilphamari Zila District"
+    },
+    {
+      "name": "Mymensingh",
+      "division": "Mymensingh",
+      "kind": "district",
+      "latitude": 24.75636,
+      "longitude": 90.40646,
+      "geonamesId": 1185162,
+      "sourceName": "Mymensingh",
+      "sourceDistrict": "Mymensingh District"
+    },
+    {
+      "name": "Jamalpur",
+      "division": "Mymensingh",
+      "kind": "district",
+      "latitude": 24.91965,
+      "longitude": 89.94812,
+      "geonamesId": 1185106,
+      "sourceName": "Jamalpur",
+      "sourceDistrict": "Jamalpur District"
+    },
+    {
+      "name": "Netrokona",
+      "division": "Mymensingh",
+      "kind": "district",
+      "latitude": 24.88352,
+      "longitude": 90.72898,
+      "geonamesId": 1185116,
+      "sourceName": "Netrakona",
+      "sourceDistrict": "Netrakona District"
+    },
+    {
+      "name": "Sherpur",
+      "division": "Mymensingh",
+      "kind": "district",
+      "latitude": 25.01881,
+      "longitude": 90.01751,
+      "geonamesId": 1337248,
+      "sourceName": "Sherpur",
+      "sourceDistrict": "Sherpur District"
+    }
+  ]
+}

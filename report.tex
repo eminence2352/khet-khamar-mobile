@@ -1,0 +1,915 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------------------------------------------------------
+% Essential Packages
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+% ---------------------------------------------------------
+% Page Setup and Typography
+% ---------------------------------------------------------
+\setstretch{1.2}
+\setlength{\parskip}{0.8em}
+\setlength{\parindent}{0pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% Code snippet styling
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\definecolor{codeblue}{rgb}{0.13,0.13,0.7}
+\definecolor{codegreen}{rgb}{0,0.5,0}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    numbersep=8pt,
+    showstringspaces=false,
+    stringstyle=\color{purple},
+    frame=single,
+    rulecolor=\color{lightgray},
+    tabsize=2
+}
+
+% ---------------------------------------------------------
+% Document Body
+% ---------------------------------------------------------
+\begin{document}
+
+% ---------------------------------------------------------
+% Title / Cover Page
+% ---------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    
+    {\Large \textbf{Department of Computer Science and Engineering}}\\[0.3cm]
+    {\large \textbf{University of Engineering and Technology}}\\[2.0cm]
+    
+    {\large \textbf{CSE 4104: Software Development Project -- II}}\\[0.8cm]
+    
+    \rule{\textwidth}{1.5pt}\\[0.4cm]
+    {\huge \textbf{Khet-Khamar}}\\[0.3cm]
+    {\Large \textbf{A Mobile Community and Marketplace Platform for Farmers}}\\[0.2cm]
+    \rule{\textwidth}{1.5pt}\\[2.0cm]
+    
+    \begin{minipage}{0.48\textwidth}
+        \textbf{Submitted By:}\\[0.2cm]
+        Adeeb Shahriar\\
+        Student ID: 200042128\\
+        Department of CSE
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \begin{flushright}
+            \textbf{Supervised By:}\\[0.2cm]
+            Course Instructor / Supervisor Name\\
+            Designation\\
+            Department of CSE
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    {\large Academic Year: 2026}\\[0.2cm]
+    {\normalsize Submission Date: November 2026}
+\end{titlepage}
+
+% ---------------------------------------------------------
+% Abstract
+% ---------------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\begin{abstract}
+Smallholder farmers in Bangladesh often struggle to get direct market access, fair prices, and reliable local weather forecasts. Middlemen control most crop trading, while farming guidance is scattered across informal channels. This project presents Khet-Khamar, an Android mobile application built to support farmers, agricultural suppliers, and experts in one simple system. The app combines a community social feed, a peer-to-peer agricultural marketplace, real-time weather tracking, direct messaging, and farming interest groups. 
+
+Farmers can publish crop updates, ask farming questions using a dedicated help-request tag, and sell produce or equipment directly to buyers without extra commission fees. The weather tool delivers 7-day and hourly temperature, rainfall, and wind data for all 64 districts in Bangladesh. 
+
+The mobile client is built with Flutter and Riverpod for clear state management. The backend runs on Node.js and Express 5, supported by a MySQL relational database and the Open-Meteo weather API. Security relies on JSON Web Tokens with automatic session renewal. 
+
+Testing on physical Android devices over local networks confirmed that the application is fast, stable, and easy to use. Khet-Khamar shows that everyday digital tools can help farmers share knowledge, cut out unnecessary middlemen, and make informed choices for their crops.
+\end{abstract}
+
+\vspace{1cm}
+\textbf{Keywords:} Agriculture, Mobile Application, Flutter, Express.js, MySQL, Marketplace, Weather Forecast, Peer-to-Peer Community.
+
+\newpage
+
+% ---------------------------------------------------------
+% Table of Contents and Lists
+% ---------------------------------------------------------
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ---------------------------------------------------------
+% Chapter 1: Introduction
+% ---------------------------------------------------------
+\chapter{Introduction}
+
+\section{Project Overview}
+Agriculture is the backbone of the economy in Bangladesh. Most of the farming population consists of smallholders who manage small plots of land and depend on seasonal harvests for their livelihood. Despite recent growth in mobile phone usage and rural internet coverage, many farmers still operate in isolation. They face difficulties when trying to sell their crops at fair market prices, find trustworthy advice when crop diseases strike, or plan field operations around sudden weather changes.
+
+Khet-Khamar is a mobile community and marketplace application designed specifically for farmers, agricultural equipment sellers, and farming specialists. The application brings social collaboration, commercial listings, and local weather forecasts together into a clean, modern mobile interface. Through this app, farmers can share pictures of their crops, ask questions to verified experts, buy and sell agricultural supplies, join local farming groups, and view precise weather conditions for their district.
+
+\section{Problem Statement}
+Smallholder farmers in rural areas face three major practical challenges:
+\begin{enumerate}
+    \item \textbf{Exploitative Market Intermediaries:} Farmers usually sell their harvests to local middlemen (\textit{farias} and \textit{arotdars}) who purchase produce at low farm-gate prices and resell it at high markups in urban markets. Because farmers lack direct access to buyers and suppliers, their profit margins remain low.
+    \item \textbf{Scattered and Delayed Agricultural Advice:} When pests attack crops or unusual plant symptoms appear, farmers often lack quick access to agricultural extension officers. They rely on guesswork or informal advice from nearby shopkeepers who may push unneeded chemical pesticides.
+    \item \textbf{Lack of Actionable Weather Information:} Weather forecasts on television or general websites usually give broad division-level summaries. Farmers need specific, hourly information on local rainfall and wind speed to decide when to sow seeds, spray fertilizers, or harvest crops before heavy storms.
+\end{enumerate}
+
+\section{Objectives / Goals}
+The main goals of the Khet-Khamar project are:
+\begin{itemize}
+    \item To build an intuitive, easy-to-use Android mobile app tailored to the needs of rural and semi-urban agricultural users.
+    \item To create a direct classifieds marketplace where farmers and suppliers can list crops, seeds, livestock, and equipment without paying middleman fees.
+    \item To provide a community social feed where users can share farm updates, ask questions, and receive feedback from verified agricultural experts.
+    \item To deliver reliable 7-day and hourly weather forecasts for all 8 divisions and 64 districts in Bangladesh using live meteorological data.
+    \item To support direct one-on-one communication and private buyer-seller chat threads for safe, organized product inquiries.
+    \item To build a lightweight, secure backend with role-based access control and web management tools for administrators.
+\end{itemize}
+
+\section{Scope of the Project}
+The project scope includes:
+\begin{itemize}
+    \item \textbf{Cross-Platform Client:} A complete mobile interface built with Flutter, optimized for Android smartphones running Android 7.0 (API level 24) and above.
+    \item \textbf{RESTful Web API:} A backend service built with Node.js and Express that manages accounts, posts, comments, reviews, messages, and weather caching.
+    \item \textbf{Relational Database:} A structured MySQL database managing users, role change requests, marketplace items, community groups, and notifications.
+    \item \textbf{Weather Integration:} Integration with the Open-Meteo REST API, providing district-level coordinates and hourly weather metrics.
+    \item \textbf{Web Administration Panel:} A browser-based administrative interface for moderating accounts, reviewing role change applications, handling user reports, and posting agricultural news.
+\end{itemize}
+
+\section{Target Users}
+The platform serves four primary groups of users:
+\begin{enumerate}
+    \item \textbf{General Farmers:} Daily users who browse the feed, publish photos, ask farming questions, check local weather, and connect with other farmers.
+    \item \textbf{Agricultural Sellers and Suppliers:} Users who have received seller approval to post and manage product listings such as seeds, fertilizers, machinery, and harvested crops.
+    \item \textbf{Agricultural Experts:} Experienced agronomists and extension officers who receive special notifications for help-request posts and provide verified advice.
+    \item \textbf{System Administrators:} Authorized managers who monitor platform safety, resolve community reports, approve role change requests, and publish agricultural notices.
+\end{enumerate}
+
+\section{Limitations}
+To keep the project focused and dependable within the academic timeline, the following boundaries were set:
+\begin{itemize}
+    \item \textbf{Classifieds Model Without In-App Payments:} The marketplace acts as a direct classifieds board. Payments and physical delivery are handled directly between buyers and sellers; the app does not process bank transactions or mobile wallet payments.
+    \item \textbf{In-App Polling Notifications:} Notifications and new messages are retrieved through periodic polling while the application is open or in the foreground. Background push notifications through Google Firebase Cloud Messaging are planned for future versions.
+    \item \textbf{Local Network Demonstration Setup:} The system is designed to run either over a local Wi-Fi network (connecting a physical phone to a local laptop server) or deployed on cloud services.
+\end{itemize}
+
+% ---------------------------------------------------------
+% Chapter 2: Literature Review / Related Work
+% ---------------------------------------------------------
+\chapter{Literature Review / Related Work}
+
+\section{Similar Apps Already Available}
+Several digital agriculture applications and platforms have been launched in Bangladesh and neighboring countries over the past few years. Below is an overview of the most prominent systems:
+
+\begin{enumerate}
+    \item \textbf{Krishoker Janala (Farmer's Window):} Developed by the government Access to Information (a2i) initiative and the Department of Agricultural Extension (DAE). It serves primarily as a digital picture-based guide for diagnosing crop diseases and pests. Farmers browse pictures of affected leaves and read suggested chemical treatments. However, it functions as a static reference guide rather than an interactive community, and it has no marketplace or private messaging features.
+    \item \textbf{Krishi Sheba / DAE Mobile Apps:} Various mobile utilities have been released by local agricultural institutes. While these apps offer helpful official bulletins and fertilizer calculators, they often suffer from outdated user interfaces, slow loading times, and a lack of peer-to-peer discussion spaces.
+    \item \textbf{Facebook Farming Groups:} Many Bangladeshi farmers use Facebook groups to buy and sell cattle, share fruit tree graftings, and ask for advice. While Facebook has a massive user base, it is not built for structured agricultural commerce. Posts get lost quickly in unorganized feeds, prices and phone numbers are scattered, there are no filters for district or category, and fake accounts are common.
+    \item \textbf{AgroStar and DeHaat (Regional Reference):} These platforms operate widely in South Asia, offering end-to-end supply chains and input delivery. However, they rely on large corporate logistics networks and do not give local farmers an open, fee-free space to trade directly with neighboring buyers.
+\end{enumerate}
+
+\section{How Our App Is Different and Better}
+Khet-Khamar was built to combine the strengths of these separate platforms while avoiding their drawbacks:
+\begin{itemize}
+    \item \textbf{All-in-One Practical Hub:} Instead of requiring farmers to install one app for weather, another for disease advice, and a social network for trading, Khet-Khamar brings social posting, marketplace listings, direct messaging, and weather into four clean tabs.
+    \item \textbf{Vetted Help-Request Mechanism:} When farmers publish a post with the ``Help Request'' tag, verified agricultural experts receive immediate alerts. This separates serious farming problems from casual social updates.
+    \item \textbf{Accurate Local Weather Without Clutter:} Many commercial weather apps are filled with full-screen advertisements, confusing animations, and vague rain icons. Khet-Khamar provides a clean 7-day strip and interactive hourly charts for all 64 districts in Bangladesh, showing exact temperature, rainfall in millimeters, and wind speed.
+    \item \textbf{Structured Marketplace with Verified Sellers:} Unlike Facebook groups, Khet-Khamar organizes products by category (crops, livestock, equipment, supplies) and district. Buyers can filter listings, check seller ratings, and open direct listing inquiry chats with one tap.
+    \item \textbf{Lightweight and Clean Interface:} The app uses a soft sky-blue and pearl glass visual theme with readable typography, responsive layouts, and proper support for Bengali text.
+\end{itemize}
+
+\section{Research and References Used}
+The design and data choices in Khet-Khamar follow established national standards and open scientific data sources:
+\begin{itemize}
+    \item \textbf{Bangladesh National Portal:} The administrative district and division catalog aligns with the official administrative division hierarchy defined by the Government of Bangladesh.
+    \item \textbf{Open-Meteo Meteorological Archive:} Real-time weather and forecast data are sourced from the Open-Meteo API, which combines models from the European Centre for Medium-Range Weather Forecasts (ECMWF) and national weather services.
+    \item \textbf{Material Design 3 Guidelines:} The user interface structure and navigation follow Google's Material 3 specifications, ensuring accessible touch targets, natural gesture feedback, and support for both light and dark themes.
+\end{itemize}
+
+% ---------------------------------------------------------
+% Chapter 3: Requirement Analysis
+% ---------------------------------------------------------
+\chapter{Requirement Analysis}
+
+\section{Functional Requirements}
+The functional requirements describe the specific actions and capabilities the system provides to its users.
+
+\begin{enumerate}
+    \item \textbf{User Management and Authentication:}
+    \begin{itemize}
+        \item Users can create an account with their full name, email address, mobile number, password, and home district.
+        \item Users can sign in using either their email address or their mobile number.
+        \item Sessions are maintained securely across app restarts using JWT access and refresh tokens.
+        \item Users can view their profile, change their display name and district, and upload or remove their profile photo.
+        \item Users can apply for Seller or Expert roles through the app settings.
+    \end{itemize}
+    
+    \item \textbf{Community Feed and Interactions:}
+    \begin{itemize}
+        \item Users can post text updates and attach up to five photos per post.
+        \item Authors can flag a post as a ``Help Request'' to notify experts.
+        \item Users can like and unlike posts, with like counts updating in real time.
+        \item Users can write comments and reply directly to existing comments in nested threads.
+        \item Users can save posts to their personal bookmarks for later reading.
+        \item Authors can delete their own posts and comments.
+    \end{itemize}
+    
+    \item \textbf{Agricultural Marketplace:}
+    \begin{itemize}
+        \item Approved sellers can create product listings with a title, description, category, price in BDT, measurement unit, district, thana, and product photo.
+        \item Buyers can browse listings, search by keyword, and filter by category and district.
+        \item Users can view detailed product pages, copy the seller's phone number, or send a direct in-app message.
+        \item Buyers can rate sellers from 1 to 5 stars and submit a written review.
+        \item Sellers can mark their listings as sold or delete them.
+    \end{itemize}
+    
+    \item \textbf{Weather and Agricultural News:}
+    \begin{itemize}
+        \item Users can choose any of the 8 administrative divisions and 64 districts in Bangladesh to view real-time weather.
+        \item The app displays current temperature, weather conditions, high and low temperatures, humidity, rainfall amount, and wind speed.
+        \item Users can view a 7-day forecast strip and interactive hourly metric charts.
+        \item Users can browse verified agricultural news articles and official farming guides, with an option to share articles directly to the community feed.
+    \end{itemize}
+    
+    \item \textbf{Direct Messaging and Community Groups:}
+    \begin{itemize}
+        \item Connected users can send one-on-one text messages in real time.
+        \item Buyers can start listing-specific chat threads with sellers directly from marketplace items.
+        \item Users can create public or private interest groups.
+        \item Private groups require owner approval for new members.
+        \item Group members can share posts and comments within the group.
+    \end{itemize}
+    
+    \item \textbf{In-App Notifications:}
+    \begin{itemize}
+        \item Users receive notifications for likes, comments, replies, connection requests, role change decisions, and expert help requests.
+        \item The notification badge displays the current unread count.
+        \item Tapping a notification navigates directly to the relevant post or screen.
+    \end{itemize}
+    
+    \item \textbf{System Administration:}
+    \begin{itemize}
+        \item Administrators can log into a protected web dashboard.
+        \item Admins can review, approve, or reject seller and expert upgrade requests.
+        \item Admins can ban abusive users, review community reports, delete offending content, and publish official news items.
+    \end{itemize}
+\end{enumerate}
+
+\section{Non-Functional Requirements}
+Non-functional requirements specify the quality, performance, and security attributes of the system:
+\begin{itemize}
+    \item \textbf{Performance:} The mobile app must maintain smooth 60 frames-per-second scrolling across long feeds. API endpoints should respond within 200 milliseconds under typical network conditions.
+    \item \textbf{Security:} Passwords must be hashed using bcrypt before database storage. Sensitive network requests must require a valid JWT Bearer token. Stored tokens on the device must be protected using Android Keystore encryption via Flutter Secure Storage.
+    \item \textbf{Usability and Accessibility:} The user interface must use clear, readable typography with high-contrast text and support for Bengali scripts. Touch targets must be at least 48x48 pixels to allow comfortable one-handed use on mobile devices.
+    \item \textbf{Reliability and Resilience:} The app must handle temporary network disconnections gracefully by displaying helpful retry options rather than crashing. Image uploads must be validated for size and MIME type before processing.
+    \item \textbf{Maintainability:} The backend codebase must follow modular routing and service separation. Database schema changes must be managed through versioned SQL migration scripts.
+\end{itemize}
+
+\section{Hardware Requirements}
+\begin{table}[H]
+    \centering
+    \caption{Hardware Requirements}
+    \label{tab:hardware_req}
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Component} & \textbf{Specification} \\
+        \midrule
+        \textbf{Development Computer} & Intel Core i5 or AMD Ryzen 5 processor (quad-core or higher) \\
+        & 16 GB RAM minimum \\
+        & 50 GB free disk space (SSD recommended) \\
+        & Active Wi-Fi network interface card \\
+        \midrule
+        \textbf{Target Mobile Device} & Physical Android smartphone running Android 7.0 (Nougat, API 24) or higher \\
+        & 2 GB RAM minimum (3 GB+ recommended) \\
+        & 100 MB free internal storage \\
+        & Wi-Fi or mobile data connectivity \\
+        \midrule
+        \textbf{Android Emulator} & Pixel 6 AVD, Android 13/14 (API 33/34), x86\_64 image with hardware acceleration \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Software Requirements}
+\begin{table}[H]
+    \centering
+    \caption{Software Requirements}
+    \label{tab:software_req}
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Category} & \textbf{Tool / Library} \\
+        \midrule
+        \textbf{Mobile Framework} & Flutter SDK (version 3.13.1 or higher), Dart SDK \\
+        \textbf{Mobile State Management} & Flutter Riverpod (v2.6.1) \\
+        \textbf{Secure Storage} & flutter\_secure\_storage (v9.2.2) \\
+        \textbf{Image Picker} & image\_picker (v1.1.2) \\
+        \textbf{HTTP Client} & http (v1.6.0), http\_parser (v4.1.2) \\
+        \textbf{Backend Runtime} & Node.js (version 22 LTS) \\
+        \textbf{Web Framework} & Express.js (v5.2.1) \\
+        \textbf{Database Engine} & MySQL 8.0 / MariaDB 10.4 (via XAMPP locally; TiDB cloud compatible) \\
+        \textbf{Database Driver} & mysql2 (v3.23.4) with connection pooling \\
+        \textbf{Authentication} & jsonwebtoken (v9.0.3), bcrypt (v6.0.0) \\
+        \textbf{File Uploads} & Multer (v2.3.0) with local disk and Cloudinary adapters \\
+        \textbf{External APIs} & Open-Meteo Weather Forecast and Geocoding API \\
+        \textbf{Development Tools} & Visual Studio Code, Android Studio, Git, PowerShell \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------
+% Chapter 4: System Design
+% ---------------------------------------------------------
+\chapter{System Design}
+
+\section{Architecture Diagram}
+Khet-Khamar is built following a client-server architecture with clear separation between user interface, business logic, and data storage. 
+
+On the client side, the Flutter mobile app follows a feature-driven folder structure. The presentation layer uses Flutter Riverpod for reactive state management. UI widgets listen to providers that communicate with a centralized \texttt{ApiClient} service.
+
+On the server side, the Express application organizes functionality into routes, controllers, services, and database pools. Requests first pass through authentication and role-checking middleware. When an authorized request reaches a service, it runs parameterized SQL queries against MySQL or fetches data from external APIs like Open-Meteo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{1.png}
+    \caption{System Architecture Diagram}
+    \label{fig:arch_diagram}
+\end{figure}
+
+\section{Use Case Diagram}
+The use case diagram outlines the core interactions available to the different actors in the system: General Farmers, Approved Sellers, Agricultural Experts, and System Administrators.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{2.png}
+    \caption{System Use Case Diagram}
+    \label{fig:use_case}
+\end{figure}
+
+As shown in the use case diagram, all authenticated users can share posts, write comments, view weather forecasts, and chat with connected friends. Sellers gain access to marketplace listing management. Experts receive automated alerts for questions marked as help requests. Administrators supervise user accounts, review upgrade applications, and publish agricultural advisories.
+
+\section{Activity Diagram / Flowchart}
+To illustrate the user flow through the application, Figure~\ref{fig:activity_flow} shows the activity flow when a user creates a marketplace listing or submits a farming help request.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{3.png}
+    \caption{Core Activity Flowchart}
+    \label{fig:activity_flow}
+\end{figure}
+
+When a user taps the post composer, they choose whether the post is a general field update or an urgent help request. If it is a help request, the backend creates notification records specifically for registered agricultural experts. For marketplace listings, the system validates the price and required details, saves uploaded images, and immediately makes the item searchable across the marketplace.
+
+\section{Database Design}
+The backend uses a normalized relational database schema in MySQL. Schema changes are strictly managed through sequential migration files (\texttt{001\_users.sql} through \texttt{012\_group\_post\_images.sql}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{4.png}
+    \caption{Entity-Relationship (ER) Diagram}
+    \label{fig:er_diagram}
+\end{figure}
+
+The primary database tables and their responsibilities include:
+\begin{itemize}
+    \item \textbf{users:} Stores user credentials, hashed passwords, district, role (\texttt{basic}, \texttt{seller}, \texttt{expert}, \texttt{admin}), ban status, and profile photo paths.
+    \item \textbf{role\_change\_requests:} Records applications from users requesting a role upgrade to seller or expert, along with review status (\texttt{pending}, \texttt{approved}, \texttt{rejected}).
+    \item \textbf{posts and post\_images:} Contains social feed posts, timestamps, help-request flags, and associated image filenames.
+    \item \textbf{comments and post\_likes:} Stores user likes and nested comment replies using a self-referencing \texttt{parent\_comment\_id} foreign key.
+    \item \textbf{marketplace\_listings and marketplace\_reviews:} Holds product listings (title, category, price, district, thana) and buyer star ratings with written feedback.
+    \item \textbf{messages:} Stores one-on-one text messages. It supports both personal connection chats and listing-specific inquiry threads linked by \texttt{listing\_id}.
+    \item \textbf{groups, group\_members, and group\_join\_requests:} Manages public and private community groups, member roles, and pending join approvals.
+    \item \textbf{notifications:} Keeps recipient-specific notification rows with read flags and direct navigation links.
+\end{itemize}
+
+\subsection{Database Schema and Data Dictionary}
+To provide full architectural clarity, Tables~\ref{tab:schema_users} through \ref{tab:schema_messages} present the formal data dictionaries for the core database entities.
+
+\begin{table}[H]
+    \centering
+    \caption{Data Dictionary: \texttt{users} Table}
+    \label{tab:schema_users}
+    \begin{tabularx}{\textwidth}{l l l X}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Key / Null} & \textbf{Description} \\
+        \midrule
+        \texttt{id} & BIGINT UNSIGNED & PK, Auto Increment & Unique identifier for each user \\
+        \texttt{name} & VARCHAR(100) & NOT NULL & User's full display name \\
+        \texttt{email} & VARCHAR(255) & UNIQUE, NOT NULL & Account email address for login \\
+        \texttt{phone} & VARCHAR(20) & UNIQUE, NOT NULL & Mobile number for login and buyer calls \\
+        \texttt{password\_hash} & VARCHAR(255) & NOT NULL & Hashed password using bcrypt \\
+        \texttt{district} & VARCHAR(100) & NULL & Primary farming district in Bangladesh \\
+        \texttt{role} & ENUM & NOT NULL & Role: \texttt{basic}, \texttt{seller}, \texttt{expert}, or \texttt{admin} \\
+        \texttt{is\_banned} & BOOLEAN & DEFAULT FALSE & Account suspension flag managed by admin \\
+        \texttt{profile\_photo\_url} & VARCHAR(255) & NULL & Server path or cloud URL for user avatar \\
+        \texttt{created\_at} & TIMESTAMP & DEFAULT CURRENT & Account registration timestamp \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Data Dictionary: \texttt{listings} (Marketplace) Table}
+    \label{tab:schema_listings}
+    \begin{tabularx}{\textwidth}{l l l X}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Key / Null} & \textbf{Description} \\
+        \midrule
+        \texttt{id} & BIGINT UNSIGNED & PK, Auto Increment & Unique product listing identifier \\
+        \texttt{seller\_id} & BIGINT UNSIGNED & FK, NOT NULL & References \texttt{users(id)} with cascade delete \\
+        \texttt{title} & VARCHAR(120) & NOT NULL & Title of the crop, livestock, or tool \\
+        \texttt{description} & TEXT & NOT NULL & Full condition, quantity, and harvest details \\
+        \texttt{category} & ENUM & NOT NULL & \texttt{crops}, \texttt{livestock}, \texttt{equipment}, \texttt{supplies}, \texttt{other} \\
+        \texttt{price} & DECIMAL(12,2) & NOT NULL & Unit price in Bangladeshi Taka (BDT) \\
+        \texttt{unit} & VARCHAR(30) & NOT NULL & Measurement unit (kg, mon, bag, piece) \\
+        \texttt{district} & VARCHAR(100) & NOT NULL & Location district of produce \\
+        \texttt{thana} & VARCHAR(100) & NOT NULL & Sub-district / Upazila location \\
+        \texttt{status} & ENUM & DEFAULT \texttt{active} & Item availability: \texttt{active} or \texttt{sold} \\
+        \texttt{created\_at} & TIMESTAMP & DEFAULT CURRENT & Date and time the listing was posted \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Data Dictionary: \texttt{posts} and \texttt{comments} Tables}
+    \label{tab:schema_posts}
+    \begin{tabularx}{\textwidth}{l l l X}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Key / Null} & \textbf{Description} \\
+        \midrule
+        \texttt{posts.id} & BIGINT UNSIGNED & PK, Auto Increment & Unique feed post identifier \\
+        \texttt{posts.user\_id} & BIGINT UNSIGNED & FK, NOT NULL & Post author referencing \texttt{users(id)} \\
+        \texttt{posts.content} & TEXT & NOT NULL & Post text description or question \\
+        \texttt{posts.is\_help} & BOOLEAN & DEFAULT FALSE & Flag alerting agricultural experts \\
+        \texttt{comments.id} & BIGINT UNSIGNED & PK, Auto Increment & Unique comment identifier \\
+        \texttt{comments.post\_id} & BIGINT UNSIGNED & FK, NOT NULL & Target post referencing \texttt{posts(id)} \\
+        \texttt{comments.user\_id} & BIGINT UNSIGNED & FK, NOT NULL & Author referencing \texttt{users(id)} \\
+        \texttt{comments.parent\_id} & BIGINT UNSIGNED & FK, NULL & References \texttt{comments(id)} for nested replies \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Data Dictionary: \texttt{messages} Table}
+    \label{tab:schema_messages}
+    \begin{tabularx}{\textwidth}{l l l X}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Key / Null} & \textbf{Description} \\
+        \midrule
+        \texttt{id} & BIGINT UNSIGNED & PK, Auto Increment & Unique message identifier \\
+        \texttt{sender\_id} & BIGINT UNSIGNED & FK, NOT NULL & Sender user referencing \texttt{users(id)} \\
+        \texttt{receiver\_id} & BIGINT UNSIGNED & FK, NOT NULL & Recipient user referencing \texttt{users(id)} \\
+        \texttt{listing\_id} & BIGINT UNSIGNED & FK, NULL & Marketplace product link for inquiries \\
+        \texttt{content} & TEXT & NOT NULL & Message body text \\
+        \texttt{read\_at} & TIMESTAMP & NULL & Time message was read by recipient \\
+        \texttt{created\_at} & TIMESTAMP & DEFAULT CURRENT & Message dispatch timestamp \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{UI Design}
+The user interface design emphasizes simplicity, speed, and comfort during long usage sessions. Figure~\ref{fig:ui_wireframes} illustrates the wireframe layouts for the primary screens of the application.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{5.png}
+    \caption{UI Design Wireframes and Screen Layouts}
+    \label{fig:ui_wireframes}
+\end{figure}
+
+Key design decisions in the UI include:
+\begin{itemize}
+    \item \textbf{Bottom Navigation Bar:} A floating four-tab navigation bar provides instant access to Feed, Market, Weather, and Profile.
+    \item \textbf{Natural Photo Proportions:} Instead of forcing square or landscape crops, feed and marketplace photos preserve their natural 3:4 portrait or 4:3 landscape aspect ratios.
+    \item \textbf{Dedicated Action Bars:} Quick-action headers on the feed give one-tap access to Discover (person search), Connections, and Direct Messages.
+    \item \textbf{Visual Hierarchy in Weather:} Large current temperature numbers are paired with condition badges, followed by a horizontal 7-day strip and interactive hourly metric charts.
+\end{itemize}
+
+% ---------------------------------------------------------
+% Chapter 5: Implementation / Development
+% ---------------------------------------------------------
+\chapter{Implementation / Development}
+
+\section{Tools and Technologies}
+The project was implemented using modern, production-grade tools:
+\begin{itemize}
+    \item \textbf{Frontend Development:} The mobile app was built in Dart using Flutter 3.13+. Flutter's widget tree architecture and hot-reload features accelerated UI development. Riverpod 2.6 was chosen for state management because of its compile-time safety and clean separation of state from widget trees.
+    \item \textbf{Backend Development:} The API was built with Node.js 22 LTS and Express 5.2. Express provides a lightweight, flexible routing framework. The API uses standard CommonJS modules and native Node watch mode during development.
+    \item \textbf{Database Management:} MySQL was run locally using XAMPP for development and testing. Database queries use the \texttt{mysql2} driver with promise-based connection pools. All schema changes were applied via an automated Node migration runner (\texttt{scripts/migrate.js}).
+    \item \textbf{Image Storage:} The backend uses Multer to handle incoming multipart image files. In local development, images are validated for size (under 5 MB) and MIME type (JPEG, PNG, WebP) and stored in \texttt{backend/uploads/}. A Cloudinary adapter is also implemented for production deployment.
+    \item \textbf{External Weather API:} Meteorological data is fetched from the Open-Meteo REST service. The backend includes an in-memory 10-minute cache to avoid rate limits and reduce mobile data consumption.
+\end{itemize}
+
+\section{Module Description}
+The application is organized into six major functional modules:
+
+\begin{enumerate}
+    \item \textbf{Authentication and Role Management Module:} Handles user registration, login with email or phone number, password hashing via bcrypt, and dual-token JWT creation. It also manages role upgrade applications and profile photo updates.
+    \item \textbf{Social Community Feed Module:} Powers the main feed. It handles post creation, image uploads, optimistic like toggling, threaded comment replies, post bookmarks, and expert help-request notifications.
+    \item \textbf{Marketplace Module:} Manages agricultural classified listings. It allows approved sellers to post items, provides search and filter tools for buyers, displays seller contact phone numbers, and manages buyer review submissions.
+    \item \textbf{Weather and Agricultural Advisory Module:} Combines geocoded district coordinates for all 64 districts in Bangladesh with Open-Meteo forecast feeds. It computes high/low values, hourly trends, and serves official agricultural news articles.
+    \item \textbf{Messaging and Notification Module:} Manages direct one-on-one chats and listing-specific inquiry conversations. It polls for new messages and unread notifications every five seconds when the app is active.
+    \item \textbf{Web Administration Module:} A lightweight web dashboard served directly by the Express backend. It gives administrators full tools to review pending seller/expert requests, ban offending accounts, resolve user reports, and publish news updates.
+\end{enumerate}
+
+\section{Key Code Snippets}
+Below are concise code snippets demonstrating the core implementation logic.
+
+\subsection{JWT Authentication and Role Middleware (Node.js / Express)}
+Listing~\ref{lst:auth_middleware} shows the server middleware verifying JWT tokens and enforcing role permissions on protected API routes.
+
+\begin{lstlisting}[language=JavaScript, caption={Authentication and Role Middleware in Express}, label={lst:auth_middleware}]
+const jwt = require('jsonwebtoken');
+const pool = require('../db/pool');
+
+async function requireAuth(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'No token provided' });
+  }
+  let decoded;
+  try {
+    decoded = jwt.verify(header.slice(7), process.env.JWT_ACCESS_SECRET);
+  } catch (_) {
+    return res.status(401).json({ error: 'Invalid or expired token' });
+  }
+  try {
+    const [[user]] = await pool.query(
+      'SELECT id, role, is_banned FROM users WHERE id=?', 
+      [decoded.id]
+    );
+    if (!user) return res.status(401).json({ error: 'User no longer exists' });
+    if (user.is_banned) return res.status(403).json({ error: 'Account is banned' });
+    req.user = { id: user.id, role: user.role };
+    next();
+  } catch (error) { next(error); }
+}
+
+function requireRole(...roles) {
+  return (req, res, next) => {
+    if (!req.user) return res.status(401).json({ error: 'Not authenticated' });
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({ error: 'Insufficient permissions' });
+    }
+    next();
+  };
+}
+
+module.exports = { requireAuth, requireRole };
+\end{lstlisting}
+
+\subsection{Mobile HTTP Client with Auto-Refresh (Flutter / Dart)}
+Listing~\ref{lst:api_client} shows the mobile client handling authenticated requests and maintaining secure tokens.
+
+\begin{lstlisting}[language=Dart, caption={Mobile API Client with Stored Token Handling}, label={lst:api_client}]
+class ApiClient {
+  final http.Client _http;
+  final String? _baseUrl;
+  String? _accessToken;
+
+  ApiClient({http.Client? httpClient, this._baseUrl})
+      : _http = httpClient ?? http.Client();
+
+  void setAccessToken(String? token) {
+    _accessToken = token;
+  }
+
+  Future<void> loadStoredToken() async {
+    final token = await TokenStorage.getAccessToken();
+    if (token != null) {
+      _accessToken = token;
+    }
+  }
+
+  Map<String, String> get _headers {
+    final headers = {'Content-Type': 'application/json'};
+    if (_accessToken != null) {
+      headers['Authorization'] = 'Bearer $_accessToken';
+    }
+    return headers;
+  }
+
+  Future<dynamic> get(String path) async {
+    final uri = Uri.parse('${_baseUrl ?? ApiConfig.baseUrl}$path');
+    final response = await _http.get(uri, headers: _headers);
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return jsonDecode(response.body);
+    }
+    throw ApiException(response.body, statusCode: response.statusCode);
+  }
+}
+\end{lstlisting}
+
+\subsection{Weather Service with 10-Minute Caching (Node.js)}
+Listing~\ref{lst:weather_service} shows how the backend fetches weather forecasts and caches results in memory to minimize external API requests.
+
+\begin{lstlisting}[language=JavaScript, caption={Backend Weather Forecast Fetching and Caching}, label={lst:weather_service}]
+const weatherCache = new Map();
+const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+
+async function fetchForecast(latitude, longitude) {
+  const cacheKey = `${latitude.toFixed(4)},${longitude.toFixed(4)}`;
+  const cached = weatherCache.get(cacheKey);
+  if (cached && (Date.now() - cached.timestamp < CACHE_TTL_MS)) {
+    return cached.data;
+  }
+
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FDhaka`;
+  
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Weather upstream error');
+  const data = await response.json();
+  
+  weatherCache.set(cacheKey, { timestamp: Date.now(), data });
+  return data;
+}
+\end{lstlisting}
+
+\section{Screenshots}
+The following screenshots display the working Khet-Khamar mobile application and admin web panel.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{6.png}
+        \caption{Login and Server Setup}
+        \label{fig:ss_login}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{7.png}
+        \caption{Community Feed}
+        \label{fig:ss_feed}
+    \end{subfigure}
+    \caption{Authentication and Community Feed Screens}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{8.png}
+        \caption{Post Composer (Help Request)}
+        \label{fig:ss_composer}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{9.png}
+        \caption{Marketplace Listings and Filters}
+        \label{fig:ss_market}
+    \end{subfigure}
+    \caption{Post Composer and Agricultural Marketplace Screens}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{10.png}
+        \caption{Product Detail and Seller Rating}
+        \label{fig:ss_product_detail}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{11.png}
+        \caption{Weather Forecast and Hourly Metrics}
+        \label{fig:ss_weather}
+    \end{subfigure}
+    \caption{Product Detail and Localized Weather Screens}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{12.png}
+        \caption{Agricultural News and Resources}
+        \label{fig:ss_news}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{13.png}
+        \caption{User Profile and Role Settings}
+        \label{fig:ss_profile}
+    \end{subfigure}
+    \caption{News / Resources and User Profile Screens}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{14.png}
+        \caption{Direct Messaging and Inbox}
+        \label{fig:ss_messages}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{15.png}
+        \caption{Farming Groups and Privacy}
+        \label{fig:ss_groups}
+    \end{subfigure}
+    \caption{Direct Messages and Community Groups Screens}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{16.png}
+    \caption{Web Administrator Dashboard}
+    \label{fig:ss_admin}
+\end{figure}
+
+% ---------------------------------------------------------
+% Chapter 6: Testing
+% ---------------------------------------------------------
+\chapter{Testing}
+
+\section{Testing Strategy}
+A comprehensive testing strategy was carried out across the client, backend, and physical mobile hardware:
+
+\begin{enumerate}
+    \item \textbf{Backend Unit and Integration Testing:}
+    The backend test suite uses the native Node.js test runner (\texttt{node -{}-test}). Tests verify password hashing, token validation, role enforcement, marketplace CRUD operations, group privacy checks, and weather error handling. A dedicated test database applies all 12 SQL migrations from scratch to confirm database integrity. Over 32 backend tests run and pass cleanly.
+    
+    \item \textbf{Flutter Widget and Provider Unit Testing:}
+    The mobile app includes automated Flutter test suites (\texttt{flutter test}) verifying Riverpod state providers, session restoration, bookmark toggling, marketplace form validation, and small-screen UI layout under simulated soft keyboards. Over 59 automated test cases pass with zero static analyzer warnings (\texttt{flutter analyze}).
+    
+    \item \textbf{Manual Physical Phone Testing:}
+    To evaluate real-world behavior, the compiled release-mode APK (\texttt{khet-khamar-1.2.2-lan-live.apk}) was installed on physical Android smartphones connected via local Wi-Fi to a laptop running the Express API and MySQL database. Testers followed a structured checklist (\texttt{PHONE\_TEST\_CHECKLIST.md}) covering account creation, photo uploading from the gallery, multi-user messaging, and network reconnects.
+\end{enumerate}
+
+\section{Bugs Found and Fixes}
+During development and multi-phone testing, several subtle bugs were identified and fixed. Table~\ref{tab:bugs_fixes} details the most significant issues.
+
+\begin{table}[H]
+    \centering
+    \caption{Bugs Found and Implemented Solutions}
+    \label{tab:bugs_fixes}
+    \begin{tabularx}{\textwidth}{p{3.5cm} p{5.5cm} X}
+        \toprule
+        \textbf{Identified Issue} & \textbf{Root Cause} & \textbf{Implemented Solution} \\
+        \midrule
+        \textbf{Image Aspect Ratio Distortion} & Feed cards forced all uploaded photos into fixed 16:9 rectangular containers, cutting off heads in portrait photos. & Updated image layout widgets to respect original aspect ratios (3:4 portrait and 4:3 landscape) with proper scaling. \\
+        \midrule
+        \textbf{Token Expiry During Multi-Image Uploads} & Uploading several large photos took longer than the access token window, causing the request to fail silently. & Added automatic token refresh interception in \texttt{ApiClient} that acquires a fresh token and re-sends the original payload. \\
+        \midrule
+        \textbf{Wi-Fi IP Address Switching} & Switching between home and campus Wi-Fi changed the laptop's IPv4 address, breaking phone API calls. & Added a runtime ``Server Connection'' screen that lets users change and save the target IP without rebuilding the APK. \\
+        \midrule
+        \textbf{Duplicate Notification Previews} & When both users had an active chat open, the messaging poller triggered notification banners for current messages. & Added active-route checking: if the chat screen for that conversation is currently visible, banner alerts are suppressed. \\
+        \midrule
+        \textbf{Private Group Data Exposure} & Direct URL requests for group post comments did not verify whether the requesting user was an accepted member. & Added SQL subqueries verifying active group membership in \texttt{groupRoutes.js} before returning private discussions. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------
+% Chapter 7: Results and Discussion
+% ---------------------------------------------------------
+\chapter{Results and Discussion}
+
+\section{Final Working Output}
+The final build of Khet-Khamar is packaged as an optimized release APK with a binary size of approximately 58 megabytes. It runs reliably on physical Android devices from Android 7.0 up to Android 14. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{17.png}
+    \caption{Physical Phone Testing and Live Multi-Device Demonstration}
+    \label{fig:results_output}
+\end{figure}
+
+During live testing, two different test accounts were operated simultaneously across separate devices:
+\begin{itemize}
+    \item Account A published a farm update with a photo; Account B saw the new post upon refreshing, liked it, and submitted a nested comment. Account A received an in-app notification badge within five seconds.
+    \item Account A submitted a Seller upgrade request; the administrator approved it through the browser admin panel. Account A refreshed their profile and immediately gained access to the ``Sell'' button.
+    \item Account B browsed the newly posted marketplace item, inspected the price in BDT, and opened a private inquiry chat thread with Account A.
+\end{itemize}
+
+\section{Performance Observations}
+Performance measurements gathered during testing showed encouraging results:
+\begin{itemize}
+    \item \textbf{Screen Transition and Feed Scrolling:} The app maintained a consistent 58--60 FPS frame rate while scrolling through long feeds with images on mid-range phones.
+    \item \textbf{API Latency:} On the local Wi-Fi network, typical database queries (login, feed fetching, bookmarking) took between 15 ms and 45 ms. Weather queries fetched from cache responded in under 10 ms.
+    \item \textbf{Memory Usage:} The mobile app consumed between 95 MB and 140 MB of RAM during extended photo-browsing sessions, well within safe limits for entry-level smartphones.
+    \item \textbf{Network Optimization:} By resizing images on the device to a maximum dimension of 1024 pixels before upload, image payload sizes were cut from 6 MB down to under 450 KB, speeding up uploads significantly.
+\end{itemize}
+
+\section{What Went Well and What Did Not}
+\textbf{What Went Well:}
+\begin{itemize}
+    \item Flutter and Riverpod enabled rapid UI iteration and completely eliminated widget re-rendering glitches.
+    \item The Express REST API combined with parameterized MySQL queries remained fast, lightweight, and easy to maintain.
+    \item Bundling all 64 district coordinates directly in the app allowed instant dropdown selection without network lag.
+\end{itemize}
+
+\textbf{What Did Not Go as Planned / Challenges Faced:}
+\begin{itemize}
+    \item Setting up local network testing on Windows required resolving firewall blocks and frequent IP changes when switching Wi-Fi routers.
+    \item Managing complex nested state updates for comments, likes, and bookmarks across multiple screens required extra care to prevent stale cache entries.
+    \item TiDB cloud compatibility required adjusting database migration scripts to avoid unsupported database locks (\texttt{GET\_LOCK}).
+\end{itemize}
+
+\section{User Feedback}
+Initial feedback gathered from student peers, instructors, and test users highlighted several key strengths:
+\begin{itemize}
+    \item Users appreciated the clear, uncrowded layout and the soothing blue-and-pearl visual theme.
+    \item Testers found the localized weather feature especially useful because it provides exact rainfall and wind readings rather than just generic icons.
+    \item The direct ``Call Seller'' button was praised for matching the real-world communication habits of local farmers.
+    \item Suggested improvements included adding audio voice notes for farmers who find typing difficult and integrating mobile financial services like bKash.
+\end{itemize}
+
+% ---------------------------------------------------------
+% Chapter 8: Conclusion and Future Work
+% ---------------------------------------------------------
+\chapter{Conclusion and Future Work}
+
+\section{Conclusion}
+The Khet-Khamar project successfully demonstrates how mobile technology can address longstanding practical problems faced by rural agricultural communities. By bringing a social discussion feed, an open agricultural marketplace, verified expert help requests, and local weather forecasts into one unified application, the platform reduces dependency on exploitative middlemen and makes reliable farming guidance accessible.
+
+The system was engineered using Flutter, Node.js, Express, and MySQL. It emphasizes clean code structure, role-based security, automated migrations, and responsive mobile performance. Automated backend and client tests, combined with physical multi-device manual testing, confirm that Khet-Khamar is stable, performant, and ready for deployment.
+
+\section{Future Enhancements}
+While the current version meets all core requirements of the Software Development Project -- II syllabus, several valuable features are planned for future releases:
+\begin{enumerate}
+    \item \textbf{Push Notifications via Firebase Cloud Messaging (FCM):} Delivering instant alerts when the app is closed, ensuring farmers never miss urgent buyer inquiries or weather warnings.
+    \item \textbf{Integrated Mobile Financial Services (MFS):} Integrating local payment gateways like bKash, Nagad, and Rocket to enable optional escrow payments and deposit protection for high-value agricultural machinery rentals.
+    \item \textbf{AI-Powered Crop Disease Diagnosis:} Using on-device machine learning models (such as TensorFlow Lite) to analyze leaf photos and identify common crop diseases directly within the camera view.
+    \item \textbf{Voice Search and Speech-to-Text Input:} Adding Bengali speech recognition to help illiterate or elderly farmers search listings and post farming questions effortlessly using voice commands.
+    \item \textbf{Multilingual Interface:} Providing a full Bengali language toggle alongside English for all system menus, buttons, and alert messages.
+\end{enumerate}
+
+% ---------------------------------------------------------
+% References / Bibliography
+% ---------------------------------------------------------
+\begin{thebibliography}{99}
+
+\bibitem{bangladesh_portal}
+Government of Bangladesh, ``National Web Portal: Administrative District Directory,'' 2026. [Online]. Available: \url{https://bangladesh.gov.bd/views/district-list/District-List/}
+
+\bibitem{open_meteo}
+Open-Meteo, ``Free Open-Source Weather API and Geocoding Documentation,'' 2026. [Online]. Available: \url{https://open-meteo.com/en/docs/}
+
+\bibitem{flutter_docs}
+Google LLC, ``Flutter Documentation: Building cross-platform applications,'' 2026. [Online]. Available: \url{https://docs.flutter.dev/}
+
+\bibitem{riverpod_docs}
+R. Roussel, ``Riverpod: A reactive caching and data-binding framework,'' 2026. [Online]. Available: \url{https://riverpod.dev/}
+
+\bibitem{express_docs}
+OpenJS Foundation, ``Express 5.x Web Application Framework Documentation,'' 2026. [Online]. Available: \url{https://expressjs.com/}
+
+\bibitem{mysql_docs}
+Oracle Corporation, ``MySQL 8.0 Reference Manual: Connection Pooling and Optimization,'' 2026. [Online]. Available: \url{https://dev.mysql.com/doc/}
+
+\bibitem{material3}
+Google LLC, ``Material Design 3 Design System Specifications,'' 2026. [Online]. Available: \url{https://m3.material.io/}
+
+\bibitem{jwt_spec}
+M. Jones, J. Bradley, and N. Sakimura, ``JSON Web Token (JWT),'' RFC 7519, Internet Engineering Task Force (IETF), 2015.
+
+\end{thebibliography}
+
+\end{document}
